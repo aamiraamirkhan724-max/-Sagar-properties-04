@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sagar Properties | Mahendra Khan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-bg: #0f1216; --card-bg: #1a1e23; --gold: #d4af37; --white: #ffffff; --whatsapp: #25D366;
+        }
+        body { margin: 0; font-family: 'Poppins', sans-serif; background-color: var(--dark-bg); color: var(--white); display: flex; justify-content: center; padding: 20px; }
+        .main-card { width: 100%; max-width: 420px; background: var(--card-bg); border-radius: 30px; overflow: hidden; border: 1px solid rgba(212, 175, 55, 0.2); }
+        
+        /* Roof Design */
+        .hero-section { height: 250px; background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .roof-design { width: 220px; height: 30px; position: relative; margin-bottom: -10px; }
+        .roof-line-left, .roof-line-right { position: absolute; width: 52%; height: 2px; background: var(--gold); top: 15px; }
+        .roof-line-left { left: 0; transform: rotate(-15deg); }
+        .roof-line-right { right: 0; transform: rotate(15deg); }
+
+        .logo-area { display: flex; align-items: center; gap: 15px; z-index: 10; }
+        .logo-text { font-family: 'Playfair Display', serif; font-size: 40px; color: var(--gold); margin: 0; }
+        .circle-4 { width: 38px; height: 38px; border: 1.5px solid var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--gold); font-weight: 700; font-size: 22px; }
+        
+        .profile-info { padding: 25px; text-align: center; }
+        .btn-group { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+        .btn { text-decoration: none; padding: 15px; border-radius: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; }
+        .btn-call { background: var(--gold); color: #000; }
+        .btn-wa { border: 1px solid var(--whatsapp); color: var(--whatsapp); }
+
+        /* Action Grid Below WhatsApp */
+        .action-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; border-top: 1px solid #333; padding-top: 20px; }
+        .action-btn { background: rgba(212, 175, 55, 0.05); color: var(--gold); width: 75px; height: 75px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; font-size: 12px; border: 1px solid var(--gold); }
+
+        /* Gallery */
+        .gallery-box { margin-top: 25px; background: #12151a; border-radius: 15px; padding: 15px; border: 1px solid #333; }
+        #view-photos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 15px; }
+        .property-img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+        .del-btn { position: absolute; top: 0; right: 0; background: red; color: #fff; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 10px; cursor: pointer; display: none; }
+        
+        .admin-lock-icon { cursor: pointer; opacity: 0.3; font-size: 12px; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <div class="hero-section">
+        <div class="roof-design"><div class="roof-line-left"></div><div class="roof-line-right"></div></div>
+        <div class="logo-area"><h1 class="logo-text">SAGAR</h1><div class="circle-4">4</div></div>
+        <div style="color:var(--gold); letter-spacing:5px; font-size:20px;">PROPERTIES</div>
+    </div>
+
+    <div class="profile-info">
+        <div style="font-size:24px; font-weight:600;">Mahendra Khan</div>
+        <div style="color:var(--gold); font-size:13px; margin-bottom:20px;">PROFESSIONAL PROPERTY DEALER</div>
+
+        <div class="btn-group">
+            <a href="tel:+919785085019" class="btn btn-call"><i class="fa-solid fa-phone"></i> CALL NOW</a>
+            <a href="https://wa.me/919785085019" class="btn btn-wa"><i class="fa-brands fa-whatsapp"></i> WHATSAPP</a>
+        </div>
+
+        <div class="action-grid">
+            <a href="https://wa.me/919785085019?text=Buy" class="action-btn">BUY</a>
+            <a href="https://wa.me/919785085019?text=Rent" class="action-btn">RENT</a>
+            <a href="https://wa.me/919785085019?text=Sell" class="action-btn">SELL</a>
+        </div>
+
+        <div class="gallery-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:13px; color:var(--gold);">GALLERY</span>
+                <label id="addBtn" style="display:none; font-size:12px; background:var(--gold); color:#000; padding:2px 10px; border-radius:5px; cursor:pointer;">+ ADD</label>
+                <input type="file" id="pInp" style="display:none" multiple onchange="preview(event)">
+            </div>
+            <div id="view-photos-grid"></div>
+        </div>
+
+        <div class="admin-lock-icon" onclick="checkAdmin()"><i class="fa-solid fa-lock"></i> Admin Login</div>
+        <footer style="margin-top:20px; font-size:10px; color:#444;">© 2026 SAGAR PROPERTIES</footer>
+    </div>
+</div>
+
+<script>
+    let isAdmin = false;
+    function checkAdmin() {
+        let p = prompt("Enter Password:");
+        if(p === "sagar786") {
+            isAdmin = true;
+            document.getElementById('addBtn').style.display = 'block';
+            alert("Admin Access On! You can now add/delete photos.");
+            document.querySelectorAll('.del-btn').forEach(b => b.style.display = 'block');
+        } else { alert("Access Denied"); }
+    }
+
+    function preview(e) {
+        const grid = document.getElementById('view-photos-grid');
+        const files = e.target.files;
+        for(let f of files) {
+            const r = new FileReader();
+            r.onload = (ex) => {
+                const d = document.createElement('div');
+                d.style.position = 'relative';
+                d.innerHTML = `<img src="${ex.target.result}" class="property-img">
+                               <button class="del-btn" style="display:block" onclick="this.parentElement.remove()">×</button>`;
+                grid.appendChild(d);
+            };
+            r.readAsDataURL(f);
+        }
+    }
+</script>
+</body>
+</html>
